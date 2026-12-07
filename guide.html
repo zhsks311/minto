@@ -15,104 +15,120 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
 <style>
-  :root {
-    --ink: #123b35;
-    --ink-2: #2a5a52;
-    --green: #1f7a5b;
-    --leaf: #5ad0a3;
-    --mint: #e7f6ef;
-    --mint-2: #f4fbf8;
-    --paper: #fcfdfb;
-    --card: #ffffff;
-    --line: #d2e4dc;
-    --amber: #a6643f;
-    --muted: #5b6f68;
-    --shadow: 0 30px 70px -44px rgba(18, 59, 53, .46);
-    --serif: "Gowun Batang", "Apple SD Gothic Neo", serif;
-    --sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --maxw: 1040px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    color: var(--ink-2);
-    background: linear-gradient(180deg, var(--paper), #f7fbf8 48%, var(--paper));
-    line-height: 1.72;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  a { color: inherit; }
-  h1, h2, h3, p { overflow-wrap: break-word; }
-  h1, h2, h3 { color: var(--ink); }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  .skip { position: absolute; left: 12px; top: -70px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: top .18s ease; }
-  .skip:focus { top: 12px; }
-  nav { position: sticky; top: 0; z-index: 40; background: rgba(252, 253, 251, .84); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px) saturate(160%); }
-  .nav-inner { max-width: var(--maxw); margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
-  .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 8px 18px -12px var(--ink); }
-  .nav-links { display: flex; align-items: center; gap: 18px; font-size: .92rem; font-weight: 650; }
-  .nav-links a { text-decoration: none; color: var(--ink-2); }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--green); }
-  .nav-links .repo { padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 12px 26px -18px var(--ink); }
-  .hero { padding: 82px 0 54px; }
-  .eyebrow { color: var(--green); font-size: .76rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-  h1 { margin: 14px 0 18px; max-width: 12ch; font-family: var(--serif); font-size: clamp(2.7rem, 7vw, 5.1rem); font-weight: 400; line-height: 1.08; letter-spacing: -.035em; }
-  .lead { max-width: 64ch; margin: 0; font-size: clamp(1.04rem, 1.8vw, 1.22rem); }
-  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 34px; align-items: start; padding-bottom: 84px; }
-  .toc { position: sticky; top: 78px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 52px -44px rgba(18,59,53,.4); }
-  .toc strong { display: block; margin-bottom: 12px; color: var(--ink); }
-  .toc a { display: block; padding: 7px 0; text-decoration: none; color: var(--ink-2); font-size: .93rem; font-weight: 650; }
-  .toc a:hover { color: var(--green); }
-  .content { display: grid; gap: 22px; }
-  .card { padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 18px 52px -44px rgba(18,59,53,.4); }
-  .card h2 { margin: 0 0 10px; font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 400; letter-spacing: -.02em; }
-  .card h3 { margin: 20px 0 8px; font-size: 1.04rem; }
-  .card p { margin: 0 0 12px; }
-  .steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
-  .steps li { position: relative; padding: 16px 16px 16px 54px; background: var(--mint-2); border: 1px solid var(--line); border-radius: 16px; }
-  .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 16px; top: 17px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; font-size: .82rem; }
-  .checklist { margin: 12px 0 0; padding-left: 20px; }
-  .checklist li { margin: 7px 0; }
-  .note { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #f7ece5; color: #5d3c27; font-weight: 620; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .mini { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--mint-2); }
-  .mini h3 { margin-top: 0; }
-  footer { padding: 38px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
-  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  footer a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
-  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-    .toc { position: static; }
-    .split { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 680px) {
-    .nav-links a:not(.repo):not([aria-current="page"]) { display: none; }
-    .nav-inner, .wrap { padding-left: 20px; padding-right: 20px; }
-    .hero { padding-top: 58px; }
-    .card { padding: 22px; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .skip { transition: none; } }
+:root {
+  color-scheme: light;
+  --ink: #152b28;
+  --muted: #526761;
+  --green: #145440;
+  --line: #ced9d2;
+  --paper: #f8faf6;
+  --serif: "Iowan Old Style", Georgia, "Gowun Batang", "AppleMyungjo", serif;
+}
+* {box-sizing: border-box}
+html {scroll-padding-top: 20px}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere}
+a {color: var(--green); text-underline-offset: 4px}
+a:hover {text-decoration: underline}
+a:focus-visible {outline: 3px solid #a84200; outline-offset: 4px}
+.skip {position: absolute; top: -100px; left: 14px; z-index: 3; background: white; padding: 9px}
+.skip:focus {top: 10px}
+h1,h2,h3,p,figure {margin: 0}
+h1,h2,h3 {line-height: 1.23; letter-spacing: -.055em}
+h1 {font-size: clamp(2.65rem,5.6vw,5.2rem)}
+h2 {font-size: clamp(1.55rem,3vw,2.45rem)}
+h3 {font-size: 1.15rem}
+.wrap,.nav-inner {width: min(1140px, calc(100% - 64px)); margin-inline: auto}
+nav {border-bottom: 1px solid var(--line)}
+.nav-inner,.foot-inner,.nav-links,.actions {display: flex; align-items: center; gap: 24px}
+.nav-inner,.foot-inner {justify-content: space-between}
+.nav-inner {min-height: 78px}
+.brand {display: inline-flex; align-items: center; gap: 9px; font: 700 30px/1 var(--serif); letter-spacing: -.075em; color: var(--ink); text-decoration: none}
+.brand img {width: 32px; height: 32px}
+.nav-links a {display: inline-block; font-size: .94rem; font-weight: 600; text-decoration: none; color: var(--muted); padding-block: 9px}
+.nav-links a:hover,.nav-links [aria-current] {color: var(--ink); text-decoration: underline}
+.btn,.nav-links .nav-download {display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--green); color: white; border-radius: 7px; padding: 12px 20px; font-weight: 650; text-decoration: none}
+.btn:hover,.nav-links .nav-download:hover {background: #093d30; color: white}
+.note,.lead,.feature p,.section-intro p,.support p {color: var(--muted)}
+.lead {font-size: clamp(1.05rem,1.6vw,1.24rem); max-width: 42em; margin-top: 20px}
+.hero {padding: clamp(54px,8vw,104px) 0 44px; border-bottom: 1px solid var(--line)}
+.hero h1 {max-width: 16em}
+.eyebrow,.status,.label,.big,.sample-label {display: inline-block; font-size: .85rem; font-weight: 700; color: var(--green); margin-bottom: 14px}
+.home-hero {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,80px); align-items: center; padding-block: clamp(48px,7vw,94px)}
+.home-hero h1 {font-weight: 750; letter-spacing: -.075em}
+.home-hero h1 em {font-style: normal; color: var(--green)}
+.home-hero .lead {max-width: 26em}
+.actions {flex-wrap: wrap; gap: 12px 22px; margin-top: 26px}
+.actions a {font-weight: 650}
+.platform {color: var(--muted); font-size: .86rem; margin-top: 12px}
+.sample {position: relative; isolation: isolate; margin: 0; padding: clamp(26px,5vw,68px) clamp(18px,3.6vw,56px); background: #dcece0; border-radius: 16px; overflow: hidden}
+.sample::before {content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(135deg,transparent 0 14px,#cfe1d3 15px,transparent 16px)}
+.sheet {background: #fffef9; padding: clamp(20px,2.3vw,34px); border: 1px solid #b8c9ba; box-shadow: 5px 5px 0 #eef4ea,6px 6px 0 #b9cbbe,0 14px 26px #29403220; border-radius: 3px}
+.sheet-head {display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line)}
+.sheet-head > span:last-child {font-size: .81rem; color: var(--muted)}
+.waves {height: 23px; display: flex; align-items: center; gap: 3px}
+.waves i {width: 3px; height: var(--h); background: var(--green); border-radius: 3px}
+.sheet h2 {font: 700 clamp(1.45rem,2.8vw,2.1rem)/1.4 var(--serif); margin-block: 20px 13px}
+.sheet dl {margin: 0}
+.sheet dt {font-weight: 700; font-size: .88rem; margin-top: 14px}
+.sheet dd {margin: 3px 0 0; color: var(--muted); font-size: .95rem}
+.sheet time {color: var(--green); font: 600 .8rem/1 ui-monospace, monospace; margin-right: 6px}
+.feature-section,.support,.privacy-band {border-top: 1px solid var(--line); padding-block: clamp(40px,6vw,76px)}
+.section-intro {margin-bottom: 28px}
+.features,.grid,.support-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px}
+.feature {padding-top: 16px; border-top: 2px solid var(--green)}
+.feature p,.support p {margin-top: 9px}
+.privacy-band {background: #173e34; color: #f6faf2}
+.privacy-band .wrap {display: grid; grid-template-columns: 1fr 1fr; gap: 40px}
+.privacy-band a {color: #ccf2d9; display: inline-block; margin-top: 12px}
+.support-grid a {font-size: 1.18rem; font-weight: 650}
+footer {border-top: 1px solid var(--line); padding-block: 25px; color: var(--muted)}
+.foot-inner {flex-wrap: wrap; font-size: .9rem}
+.foot-inner span {display: flex; gap: 16px; align-items: center; flex-wrap: wrap}
+.layout {display: grid; grid-template-columns: minmax(145px,210px) minmax(0,1fr); gap: clamp(26px,6vw,90px); padding-block: 42px 72px}
+.toc {align-self: start; display: grid; gap: 6px; position: sticky; top: 18px}
+.toc strong {margin-bottom: 6px}
+.toc a {padding-block: 3px}
+.content .card,.list-card,.matrix {padding: 28px 0; border-top: 1px solid var(--line)}
+.content .card:first-child {border: 0; padding-top: 0}
+.content h2,.list-card h2,.grid h2 {font-size: clamp(1.4rem,2.4vw,2rem)}
+.card p,.card ul,.card ol,.list-card ul {margin-block: 11px}
+ul,ol {padding-left: 1.45em}
+li+li {margin-top: 6px}
+code {font-size: .88em; overflow-wrap: anywhere}
+.card .note,.section .note {background: #eaf2e9; border-left: 3px solid #608371; padding: 12px 16px}
+.wrap.content,.wrap.grid,.section>.wrap {padding-block: 40px}
+.wrap.content {max-width: 860px}
+.grid .card {border-top: 2px solid var(--green); padding-top: 16px}
+.split {display: flex; flex-wrap: wrap; gap: 22px}
+.split>* {flex: 1 1 180px; min-width: 0}
+.matrix {margin-top: 18px}
+.row {display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 20px; padding-block: 12px; border-bottom: 1px solid var(--line)}
+.tag {color: var(--green); font-weight: 600}
+@media (max-width: 760px) {
+  .wrap,.nav-inner {width: calc(100% - 36px)}
+  .nav-inner {align-items: flex-start; justify-content: flex-start; flex-wrap: wrap; padding-block: 14px 10px; gap: 8px 20px}
+  .nav-links {flex-wrap: wrap; gap: 2px 15px}
+  .nav-links a {font-size: .86rem}
+  .nav-links .nav-download {padding: 7px 12px}
+  .home-hero,.layout,.privacy-band .wrap,.features,.grid,.support-grid {grid-template-columns: minmax(0,1fr)}
+  .sample {max-width: 560px; width: 100%}
+  .toc {position: static; display: flex; flex-wrap: wrap; gap: 4px 16px}
+  .toc strong {width: 100%}
+  .row {grid-template-columns: minmax(0,1fr); gap: 3px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav>
+<nav aria-label="주요 메뉴">
   <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Minto 홈으로 이동">
-      <img src="assets/app-icon.png" alt="" />
-      <span>Minto</span>
-    </a>
-    <div class="nav-links" aria-label="주요 메뉴">
+    <a class="brand" href="index.html" aria-label="Minto 홈"><img src="assets/app-icon.png" alt="">Minto</a>
+    <div class="nav-links">
       <a href="index.html">소개</a>
-      <a href="download.html">다운로드</a>
       <a href="guide.html" aria-current="page">사용법</a>
-      <a href="privacy.html">데이터</a>
+      <a href="privacy.html">개인정보</a>
       <a href="troubleshooting.html">문제 해결</a>
-      <a class="repo" href="https://github.com/zhsks311/minto">GitHub</a>
+      <a href="download.html" class="nav-download">다운로드</a>
     </div>
   </div>
 </nav>
@@ -120,9 +136,9 @@
 <main id="main">
   <header class="hero">
     <div class="wrap">
-      <span class="eyebrow">User Guide</span>
-      <h1>회의를 남기고 다시 쓰는 법.</h1>
-      <p class="lead">Minto는 녹음 버튼 하나로 끝나는 앱이 아닙니다. 회의 전 문맥을 넣고, 회의 중 전사를 쌓고, 회의 후에는 요약·검색·내보내기로 업무 문서까지 이어갑니다.</p>
+      <span class="eyebrow">사용법</span>
+      <h1>첫 회의 기록하기</h1>
+      <p class="lead">참가자에게 녹음 사실을 알리고 동의를 구한 뒤 시작하세요. 입력을 고르는 방법부터 완성한 회의록을 내보내는 방법까지 안내합니다.</p>
     </div>
   </header>
 
@@ -226,10 +242,7 @@
 </main>
 
 <footer>
-  <div class="wrap foot-inner">
-    <span>Minto 사용법 · 회의 기록부터 다시 찾기까지</span>
-    <span><a href="privacy.html">데이터 경계</a> · <a href="troubleshooting.html">문제 해결</a></span>
-  </div>
+  <div class="wrap foot-inner"><a class="brand" href="index.html">Minto</a><span><a href="privacy.html">개인정보</a><a href="troubleshooting.html">문제 해결</a><a href="https://github.com/zhsks311/minto">GitHub</a></span></div>
 </footer>
 </body>
 </html>
