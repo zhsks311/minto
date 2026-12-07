@@ -138,7 +138,7 @@ code {font-size: .88em; overflow-wrap: anywhere}
     <div class="wrap">
       <span class="eyebrow">사용법</span>
       <h1>첫 회의 기록하기</h1>
-      <p class="lead">참가자에게 녹음 사실을 알리고 동의를 구한 뒤 시작하세요. 입력을 고르는 방법부터 완성한 회의록을 내보내는 방법까지 안내합니다.</p>
+      <p class="lead">녹음을 시작하기 전에 참가자에게 알리고 동의를 받으세요.</p>
     </div>
   </header>
 
@@ -151,13 +151,13 @@ code {font-size: .88em; overflow-wrap: anywhere}
       <a href="#after">회의 후 정리</a>
       <a href="#search">검색과 답변</a>
       <a href="#export">내보내기</a>
-      <a href="#limits">현재 알아둘 점</a>
+      <a href="#limits">처음 사용할 때</a>
     </aside>
 
     <div class="content">
       <section class="card" id="start">
         <h2>빠른 시작</h2>
-        <p>처음에는 모든 설정을 만질 필요가 없습니다. 권한을 허용하고, 입력 소스를 고른 뒤, 회의를 시작하면 됩니다.</p>
+
         <ol class="steps">
           <li><strong>앱을 실행합니다.</strong><br />macOS 메뉴바에서 Minto 상태를 확인하고 새 회의를 시작합니다.</li>
           <li><strong>마이크 권한을 허용합니다.</strong><br />시스템 사운드나 혼합 입력을 쓰는 경우 앱이 안내하는 추가 권한도 확인합니다.</li>
@@ -168,28 +168,28 @@ code {font-size: .88em; overflow-wrap: anywhere}
 
       <section class="card" id="prepare">
         <h2>회의 전 준비</h2>
-        <p>회의록 품질은 회의 전에 넣은 문맥의 영향을 받습니다. 필요한 만큼만 넣는 것이 좋습니다.</p>
+        <p>회의에서 쓸 용어와 참고 문서를 미리 추가하세요.</p>
         <div class="split">
           <div class="mini">
             <h3>주제와 용어</h3>
-            <p>회의 주제, 이번 회의에서 자주 나올 용어, 프로젝트명, 제품명, 사람 이름을 넣습니다. 전역 용어집이 있다면 관련 용어만 골라 씁니다.</p>
+            <p>회의 주제와 자주 나올 이름을 입력하세요. 용어집에 있는 단어는 골라서 추가할 수 있습니다.</p>
           </div>
           <div class="mini">
             <h3>참고 문서</h3>
-            <p>로컬 md/txt/pdf, Notion, Confluence 문서를 붙일 수 있습니다. Minto는 raw 문서 전체보다 요약·발췌·용어 중심으로 fail-soft하게 활용합니다.</p>
+            <p>Mac에 있는 Markdown, 텍스트, PDF 파일이나 Notion·Confluence 문서를 추가할 수 있습니다. Minto는 문서의 요약, 발췌문, 용어를 참고합니다.</p>
           </div>
         </div>
-        <p class="note">문맥은 LLM에 대한 지시문이 아니라 참고자료입니다. 회의에 없는 내용을 만들지 않도록 전사와 문맥을 구분합니다.</p>
+        <p class="note">Minto는 참고 자료의 내용과 실제 발언을 구분합니다.</p>
       </section>
 
       <section class="card" id="record">
         <h2>회의 중 기록</h2>
-        <p>회의 중에는 빠르게 보이는 preview와 저장에 쓰이는 final 전사가 분리됩니다. 마지막 발화 버퍼가 누락되지 않도록 종료 시점에 남은 구간을 정리합니다.</p>
+        <p>회의 중에 보이는 글은 초안입니다. 회의를 마치면 마지막 발언까지 정리해 저장합니다.</p>
         <ul class="checklist">
-          <li>마이크 입력은 내 목소리 중심 회의에 적합합니다.</li>
+          <li>내 목소리를 녹음하려면 마이크를 선택하세요.</li>
           <li>시스템 사운드는 온라인 회의 상대방 음성을 기록할 때 사용합니다.</li>
           <li>혼합 입력은 내 목소리와 상대방 음성을 함께 남길 때 사용합니다.</li>
-          <li>화자 라벨은 회의 중 표시되고, 종료 후 더 안정적인 결과로 재정리될 수 있습니다.</li>
+          <li>회의 중에 표시된 화자는 저장 후 달라질 수 있습니다.</li>
         </ul>
       </section>
 
@@ -198,21 +198,21 @@ code {font-size: .88em; overflow-wrap: anywhere}
         <p>회의가 끝나면 Minto는 저장된 전사를 바탕으로 읽기 좋은 회의록을 만듭니다.</p>
         <ul class="checklist">
           <li>요약과 목차로 긴 회의를 빠르게 훑습니다.</li>
-          <li>결정사항, 할 일, 미해결 질문을 분리해 다음 행동으로 이어갑니다.</li>
-          <li>문장 단위 화자 세그먼트로 누가 어떤 말을 했는지 확인합니다.</li>
-          <li>화자 라벨은 사용자가 편집하거나 실명으로 지정할 수 있습니다.</li>
+          <li>결정사항, 할 일, 아직 답을 얻지 못한 질문을 확인하세요.</li>
+          <li>문장마다 누가 한 말인지 확인할 수 있습니다.</li>
+          <li>화자 이름은 직접 바꿀 수 있습니다.</li>
         </ul>
-        <p class="note">교정 기능을 꺼도 원문 전사를 바탕으로 요약할 수 있습니다. 교정과 요약 설정은 독립적으로 다룹니다.</p>
+        <p class="note">교정을 꺼도 전사 원문을 요약할 수 있습니다.</p>
       </section>
 
       <section class="card" id="search">
         <h2>검색과 답변</h2>
-        <p>회의록은 다시 찾으려고 남깁니다. 일반 검색은 LLM 없이도 동작하고, 답변 생성은 사용자가 요청했을 때만 실행됩니다.</p>
+        <p>AI 없이도 회의록을 검색할 수 있습니다. AI 답변은 요청할 때만 생성합니다.</p>
         <ul class="checklist">
           <li>요약, 전사, 결정사항, 할 일, 미해결 질문을 검색합니다.</li>
-          <li>임베딩 인덱스가 준비되면 의미가 가까운 회의 조각도 함께 찾습니다.</li>
-          <li>답변 생성은 검색된 관련 근거 chunk만 LLM에 전달합니다.</li>
-          <li>답변에는 출처 회의, 섹션, 시간 정보가 함께 표시되는 방향으로 설계되어 있습니다.</li>
+          <li>의미 검색을 사용할 수 있으면 표현이 달라도 뜻이 비슷한 발언을 찾습니다.</li>
+          <li>AI로 답변을 만들 때는 검색 결과에서 질문과 관련된 부분만 보냅니다.</li>
+          <li>답변에 출처가 표시되면 회의와 해당 구간, 발언 시간을 확인하세요.</li>
         </ul>
       </section>
 
@@ -222,19 +222,19 @@ code {font-size: .88em; overflow-wrap: anywhere}
         <ul class="checklist">
           <li>Markdown 파일로 저장합니다.</li>
           <li>클립보드로 복사해 다른 도구에 붙여 넣습니다.</li>
-          <li>Confluence token이 있으면 위치와 제목을 확인한 뒤 publish합니다.</li>
-          <li>token이 없으면 Confluence 선택지는 비활성화하고 설정으로 안내합니다.</li>
+          <li>Confluence에 게시하기 전에 저장할 위치와 제목을 확인하세요.</li>
+          <li>Confluence를 선택할 수 없다면 설정에서 토큰을 등록하세요.</li>
         </ul>
       </section>
 
       <section class="card" id="limits">
-        <h2>현재 알아둘 점</h2>
-        <p>오픈 초기에는 아래 조건을 알고 쓰는 것이 좋습니다.</p>
+        <h2>처음 사용할 때</h2>
+
         <ul class="checklist">
-          <li>첫 실행 시 STT 모델 다운로드가 필요할 수 있습니다.</li>
-          <li>화자 라벨은 회의 중 표시와 저장 후 정리 결과가 달라질 수 있습니다.</li>
-          <li>클라우드 LLM 기반 요약·답변은 provider 설정과 네트워크 상태의 영향을 받습니다.</li>
-          <li>공증되지 않은 빌드는 macOS 첫 실행 확인 절차가 필요합니다.</li>
+          <li>처음에는 음성 인식 모델을 내려받아야 할 수 있습니다.</li>
+          <li>저장한 회의록에서 화자 이름을 확인하세요.</li>
+          <li>클라우드 AI로 요약하거나 답변을 받으려면 서비스 설정과 인터넷 연결을 확인하세요.</li>
+          <li>Apple 공증을 받지 않은 앱은 처음 열 때 macOS에서 실행을 허용해야 합니다.</li>
         </ul>
       </section>
     </div>

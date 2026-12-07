@@ -6,7 +6,7 @@
 <title>Minto 데이터 안내 — Mac 안에 남는 것과 선택하면 나가는 것</title>
 <meta name="description" content="Minto에서 회의 음성, 전사 텍스트, AI 정리, 연동 토큰이 어떻게 처리되는지 설명합니다." />
 <meta property="og:title" content="Minto 데이터 안내" />
-<meta property="og:description" content="음성은 Mac 안에서 전사하고, 텍스트는 사용자가 선택한 경우에만 외부 LLM으로 보낼 수 있습니다." />
+<meta property="og:description" content="음성은 Mac 안에서 전사하고, 텍스트는 사용자가 선택한 경우에만 클라우드 AI에 보낼 수 있습니다." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="assets/app-icon.png" />
 <link rel="icon" type="image/png" href="assets/app-icon.png" />
@@ -137,15 +137,15 @@ code {font-size: .88em; overflow-wrap: anywhere}
   <header class="hero">
     <div class="wrap">
       <span class="eyebrow">개인정보</span>
-      <h1>내 회의 데이터는 어디로 가나요?</h1>
-      <p class="lead">회의 음성은 전사를 위해 외부 서버로 보내지 않습니다. 다만 교정, 요약, 답변 생성에 클라우드 AI를 고르면 필요한 텍스트가 전송될 수 있습니다.</p>
+      <h1>회의 기록은 어디에서 처리하나요?</h1>
+      <p class="lead">회의 음성은 Mac에서 글로 옮깁니다. 클라우드 AI를 선택하면 교정, 요약, 답변에 필요한 텍스트가 해당 서비스로 전송될 수 있습니다.</p>
     </div>
   </header>
 
   <section class="wrap grid" aria-label="핵심 데이터 원칙">
-    <article class="card"><span class="big">로컬</span><h2>회의 음성은 Mac에서 전사합니다</h2><p>마이크와 시스템 사운드는 기기 안에서 처리합니다. STT 모델은 내려받을 수 있지만, 회의 음성 자체를 전사하려고 서버에 올리지는 않습니다.</p></article>
-    <article class="card"><span class="big">선택</span><h2>클라우드 AI는 직접 고를 때만 사용합니다</h2><p>교정, 요약, 답변 생성에 클라우드 AI를 선택한 경우에만 회의 텍스트가 외부로 전송될 수 있습니다. 로컬 AI를 고르면 이 범위를 줄일 수 있습니다.</p></article>
-    <article class="card"><span class="big">보관</span><h2>토큰은 Keychain에 저장합니다</h2><p>API 토큰 같은 비밀값은 기본적으로 macOS Keychain에 저장합니다. 개발용 파일 저장은 사용자가 따로 선택한 경우에만 씁니다.</p></article>
+    <article class="card"><span class="big">로컬</span><h2>회의 음성은 Mac에서 전사합니다</h2><p>음성 인식 모델을 내려받을 때도 회의 음성은 서버에 올리지 않습니다.</p></article>
+    <article class="card"><span class="big">선택</span><h2>클라우드 AI는 직접 선택합니다</h2><p>외부로 보내는 텍스트를 줄이려면 Mac에서 실행하는 AI를 선택하세요.</p></article>
+    <article class="card"><span class="big">보관</span><h2>토큰은 macOS 키체인에 보관합니다</h2><p>API 토큰은 기본적으로 키체인에 저장합니다. 개발용 파일에 저장하려면 따로 선택해야 합니다.</p></article>
   </section>
 
   <section class="section">
@@ -154,12 +154,12 @@ code {font-size: .88em; overflow-wrap: anywhere}
       <div class="matrix">
         <div class="row"><strong>회의 음성</strong><span>마이크, 시스템 사운드, 혼합 입력</span><span><span class="tag">Mac 안에서 전사</span></span></div>
         <div class="row"><strong>전사 텍스트</strong><span>회의 중 쌓이는 텍스트와 저장된 전사</span><span><span class="tag choice">클라우드 AI 선택 시 전송 가능</span></span></div>
-        <div class="row"><strong>검색 답변</strong><span>저장된 회의에서 찾은 관련 근거 조각</span><span><span class="tag choice">답변 생성을 요청할 때만</span></span></div>
+        <div class="row"><strong>검색 답변</strong><span>회의록에서 질문과 관련된 부분</span><span><span class="tag choice">답변 생성을 요청할 때만</span></span></div>
         <div class="row"><strong>참고 문서</strong><span>로컬 파일, Notion, Confluence 문서</span><span><span class="tag choice">필요한 요약·발췌만 사용</span></span></div>
-        <div class="row"><strong>토큰과 키</strong><span>AI 서비스, Confluence 같은 연동 비밀값</span><span><span class="tag">Keychain 저장</span></span></div>
-        <div class="row"><strong>로그</strong><span>오류 진단과 상태 추적용 이벤트</span><span><span class="tag">프롬프트·토큰·전사 원문 제외</span></span></div>
+        <div class="row"><strong>토큰과 키</strong><span>AI 서비스와 Confluence에 연결할 때 쓰는 키</span><span><span class="tag">키체인에 저장</span></span></div>
+        <div class="row"><strong>로그</strong><span>오류와 앱 상태에 관한 기록</span><span><span class="tag">프롬프트·토큰·전사 원문 제외</span></span></div>
       </div>
-      <p class="note">클라우드 AI를 선택하더라도 전체 회의를 무조건 보내는 구조가 아닙니다. 기능에 필요한 텍스트, 요약, 발췌, 근거 조각을 구분해서 사용하는 방향으로 설계합니다.</p>
+      <p class="note">예를 들어 AI 답변을 요청하면 검색 결과에서 질문과 관련된 부분을 사용합니다.</p>
 
       <div class="list-card">
         <h2>민감한 회의 전에 확인할 것</h2>

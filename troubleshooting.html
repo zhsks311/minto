@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Minto 문제 해결 — 권한, 전사, 요약, 내보내기</title>
-<meta name="description" content="Minto 사용 중 녹음, 전사, 요약, 검색, Confluence 내보내기에서 자주 확인할 문제 해결 가이드입니다." />
+<meta name="description" content="녹음이 안 되거나 요약이 나오지 않을 때 확인할 권한과 설정을 안내합니다." />
 <meta property="og:title" content="Minto 문제 해결" />
-<meta property="og:description" content="마이크 권한, 시스템 사운드, 전사 결과, LLM 요약, Confluence 내보내기 문제를 확인하는 방법입니다." />
+<meta property="og:description" content="마이크 권한, 시스템 사운드, 전사 결과, AI 요약, Confluence 내보내기 문제를 확인하는 방법입니다." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="assets/app-icon.png" />
 <link rel="icon" type="image/png" href="assets/app-icon.png" />
@@ -151,7 +151,7 @@ code {font-size: .88em; overflow-wrap: anywhere}
       <a href="#llm">교정·요약</a>
       <a href="#search">검색·답변</a>
       <a href="#export">내보내기</a>
-      <a href="#limits">현재 알아둘 점</a>
+      <a href="#limits">처음 사용할 때</a>
     </aside>
 
     <div class="content">
@@ -160,76 +160,76 @@ code {font-size: .88em; overflow-wrap: anywhere}
         <h2>마이크나 시스템 사운드가 잡히지 않을 때</h2>
         <ul>
           <li>macOS 시스템 설정에서 Minto의 마이크 권한이 켜져 있는지 확인합니다.</li>
-          <li>온라인 회의 소리를 기록하려면 시스템 사운드 입력 준비 상태를 확인합니다.</li>
+          <li>상대방 목소리가 빠졌다면 시스템 사운드 입력을 확인하세요.</li>
           <li>권한을 바꾼 뒤에는 앱을 완전히 종료했다가 다시 실행합니다.</li>
         </ul>
-        <p class="note">시스템 사운드와 마이크는 서로 다른 경로입니다. 내 목소리는 들어오는데 상대방 음성이 없거나, 반대로 상대방 음성만 들어오는 경우 입력 소스 선택을 먼저 봅니다.</p>
+        <p class="note">나와 상대방의 목소리를 함께 녹음하려면 혼합 입력을 선택하세요.</p>
       </section>
 
       <section class="card" id="recording">
         <span class="label">전사</span>
-        <h2>전사가 늦거나 일부 발화가 빠진 것처럼 보일 때</h2>
+        <h2>글이 늦게 뜨거나 일부 발언이 빠질 때</h2>
         <ul>
-          <li>회의 중 보이는 preview 전사는 임시 결과입니다. 저장 시 final 전사가 다시 정리됩니다.</li>
-          <li>회의 종료 직후에는 남은 VAD 버퍼와 마지막 교정이 정리될 수 있습니다.</li>
-          <li>소리가 너무 작거나 배경 소음이 크면 VAD가 발화 구간을 다르게 나눌 수 있습니다.</li>
-          <li>파일 임포트는 먼저 16kHz mono PCM 변환을 거친 뒤 전사합니다.</li>
+          <li>회의 중에 보이는 글은 초안입니다. 저장된 회의록을 다시 확인하세요.</li>
+          <li>회의가 끝난 직후에는 마지막 발언을 정리하고 교정하는 데 시간이 걸릴 수 있습니다.</li>
+          <li>목소리가 작거나 주변이 시끄러우면 말소리를 정확히 구분하기 어렵습니다.</li>
+          <li>음성 파일을 가져오면 전사를 시작하기 전에 파일을 변환합니다.</li>
         </ul>
       </section>
 
       <section class="card" id="speaker">
         <span class="label">화자</span>
-        <h2>화자 라벨이 예상과 다를 때</h2>
+        <h2>다른 사람의 말로 표시될 때</h2>
         <ul>
-          <li>회의 중 라벨은 실시간 판단이고, 종료 후 VBx 기반 결과로 재정리될 수 있습니다.</li>
-          <li>한 전사 청크 안에 여러 화자가 섞이면 저장 시 문장 단위로 다시 쪼갤 수 있습니다.</li>
-          <li>화자분리 provider가 실패하면 채널 기반 라벨로 낮춰 계속 저장하는 fail-soft 경로가 있습니다.</li>
-          <li>저장된 회의에서 화자 라벨을 편집하거나 실명으로 지정할 수 있습니다.</li>
+          <li>화자 표시는 회의를 저장한 뒤 달라질 수 있습니다.</li>
+          <li>한 구간에서 여러 사람이 말하면 저장할 때 문장별로 나눌 수 있습니다.</li>
+          <li>화자를 구분하기 어려우면 녹음에 사용한 입력 채널별로 표시해 저장합니다.</li>
+          <li>저장된 회의록에서 화자 이름을 직접 고칠 수 있습니다.</li>
         </ul>
       </section>
 
       <section class="card" id="llm">
-        <span class="label warn">LLM</span>
-        <h2>교정이나 요약이 만들어지지 않을 때</h2>
+        <span class="label warn">AI</span>
+        <h2>교정이나 요약이 안 될 때</h2>
         <ul>
-          <li>선택한 provider가 교정 또는 요약 capability를 지원하는지 확인합니다.</li>
-          <li>API provider를 쓰는 경우 token이 Keychain에 저장되어 있는지 확인합니다.</li>
-          <li>로컬 LLM을 쓰는 경우 모델 실행 상태와 응답 시간을 확인합니다.</li>
-          <li>교정을 꺼도 원문 전사 기반 요약은 사용할 수 있습니다.</li>
+          <li>선택한 AI 서비스가 교정이나 요약을 지원하는지 확인하세요.</li>
+          <li>API를 사용한다면 macOS 키체인에 토큰이 저장되어 있는지 확인하세요.</li>
+          <li>Mac에서 AI를 실행한다면 모델이 켜져 있고 응답하는지 확인하세요.</li>
+          <li>교정을 꺼도 전사 원문을 요약할 수 있습니다.</li>
         </ul>
-        <p class="note">요약 실패가 저장이나 전사를 망치면 안 됩니다. Minto는 실패하더라도 가능한 결과를 남기는 fail-soft 흐름을 우선합니다.</p>
+        <p class="note">요약에 실패했다면 저장된 회의록에서 전사 원문을 확인하세요.</p>
       </section>
 
       <section class="card" id="search">
         <span class="label">검색</span>
         <h2>검색 답변이 기대와 다를 때</h2>
         <ul>
-          <li>일반 검색은 LLM 없이 저장된 회의 텍스트를 찾습니다.</li>
-          <li>답변 생성은 검색된 근거 chunk를 바탕으로 별도로 실행됩니다.</li>
+          <li>일반 검색은 AI 없이 저장된 회의록에서 내용을 찾습니다.</li>
+          <li>AI 답변은 검색 결과에서 질문과 관련된 내용을 바탕으로 만듭니다.</li>
           <li>질문이 너무 넓으면 회의명, 날짜, 결정사항, 할 일처럼 범위를 좁혀 입력합니다.</li>
-          <li>답변에는 근거 회의와 시간이 함께 표시되는지 확인합니다.</li>
+          <li>답변의 출처에서 회의와 발언 시간을 확인하세요.</li>
         </ul>
       </section>
 
       <section class="card" id="export">
         <span class="label warn">내보내기</span>
-        <h2>Confluence 내보내기가 비활성화될 때</h2>
+        <h2>Confluence를 선택할 수 없을 때</h2>
         <ul>
-          <li>Confluence token이 없으면 선택지가 비활성화됩니다.</li>
-          <li>설정에서 token을 등록한 뒤 다시 내보내기를 시도합니다.</li>
-          <li>publish 전에는 위치와 제목을 확인합니다.</li>
-          <li>외부 도구 연동이 어렵다면 Markdown 파일 또는 클립보드 복사를 fallback으로 사용합니다.</li>
+
+          <li>설정에 Confluence 토큰을 등록한 뒤 다시 시도하세요.</li>
+          <li>게시할 위치와 제목을 확인하세요.</li>
+          <li>연결이 어렵다면 Markdown 파일로 저장하거나 클립보드에 복사하세요.</li>
         </ul>
       </section>
 
       <section class="card" id="limits">
         <span class="label">현재 상태</span>
-        <h2>오픈 초기에 알아둘 점</h2>
+        <h2>처음 사용할 때</h2>
         <ul>
-          <li>일반 사용자용 공증 빌드가 준비되기 전에는 첫 실행 시 macOS 확인 절차가 필요할 수 있습니다.</li>
-          <li>첫 실행 또는 모델 변경 시 STT 모델 다운로드 시간이 걸릴 수 있습니다.</li>
-          <li>화자분리는 회의 중 표시보다 저장 후 정리 결과를 더 신뢰하는 흐름입니다.</li>
-          <li>클라우드 LLM 기능은 provider 설정, token, 네트워크 상태에 따라 실패할 수 있습니다.</li>
+          <li>Apple 공증을 받지 않은 버전은 처음 열 때 macOS가 실행을 차단할 수 있습니다.</li>
+          <li>처음 사용하거나 음성 인식 모델을 바꾸면 다운로드에 시간이 걸릴 수 있습니다.</li>
+          <li>누가 한 말인지 확인할 때는 저장된 회의록을 보세요.</li>
+          <li>클라우드 AI가 응답하지 않으면 서비스 설정, 토큰, 인터넷 연결을 확인하세요.</li>
         </ul>
       </section>
     </div>
