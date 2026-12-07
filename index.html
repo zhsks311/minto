@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Minto — 회의가 끝나도 남는 Mac 회의록</title>
-<meta name="description" content="Minto는 회의 음성을 기기 안에서 전사하고, 문맥·용어·참고 문서와 함께 정리해 다시 찾고 공유할 수 있게 해주는 macOS 회의 지식 도구입니다." />
+<meta name="description" content="Minto는 Mac에서 회의 음성을 글로 옮기는 무료 회의록 앱입니다. 회의록에서 결정사항과 할 일을 찾고 필요한 발언을 다시 확인하세요." />
 <meta property="og:title" content="Minto — 회의가 끝나도 남는 Mac 회의록" />
-<meta property="og:description" content="회의 음성은 Mac 안에서 전사합니다. 텍스트는 사용자가 선택한 경우에만 LLM으로 보냅니다." />
+<meta property="og:description" content="회의 음성은 Mac 안에서 전사합니다. 텍스트는 사용자가 선택한 경우에만 클라우드 AI에 보냅니다." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="assets/app-icon.png" />
 <meta name="twitter:card" content="summary" />
@@ -19,475 +19,177 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
 <style>
-  :root {
-    --ink: #123b35;
-    --ink-2: #2a5a52;
-    --green: #1f7a5b;
-    --leaf: #5ad0a3;
-    --mint: #e7f6ef;
-    --mint-2: #f4fbf8;
-    --paper: #fcfdfb;
-    --card: #ffffff;
-    --line: #d2e4dc;
-    --amber: #a6643f;
-    --blue: #346978;
-    --muted: #5b6f68;
-    --shadow: 0 30px 70px -44px rgba(18, 59, 53, .46);
-    --serif: "Gowun Batang", "Apple SD Gothic Neo", serif;
-    --sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --maxw: 1120px;
-    --r: 20px;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    color: var(--ink-2);
-    background:
-      radial-gradient(900px 560px at 82% 4%, rgba(90, 208, 163, .18), transparent 62%),
-      linear-gradient(180deg, var(--paper) 0%, #f7fbf8 42%, var(--paper) 100%);
-    line-height: 1.72;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility; word-break: keep-all; overflow-wrap: break-word; }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  h1, h2, h3, p { word-break: keep-all; overflow-wrap: break-word; }
-  h1, h2, h3 { color: var(--ink); }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  .eyebrow {
-    color: var(--green);
-    font-size: .76rem;
-    font-weight: 750;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-
-  .skip {
-    position: absolute; left: 12px; top: -70px; z-index: 100;
-    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px;
-    font-weight: 700; text-decoration: none; transition: top .18s ease;
-  }
-  .skip:focus { top: 12px; }
-  .visually-hidden {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
-  nav {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(252, 253, 251, .84);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(14px) saturate(160%);
-  }
-  .nav-inner {
-    max-width: var(--maxw); margin: 0 auto; padding: 12px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
-  .brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 8px 18px -12px var(--ink); }
-  .nav-links { display: flex; align-items: center; gap: 24px; font-size: .92rem; font-weight: 620; }
-  .nav-links a { text-decoration: none; color: var(--ink-2); }
-  .nav-links a:hover { color: var(--green); }
-  .nav-links .repo {
-    padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff;
-    box-shadow: 0 12px 26px -18px var(--ink);
-  }
-
-  .hero { position: relative; padding: 92px 0 86px; overflow: hidden; }
-  .hero-grid {
-    display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
-    gap: 54px; align-items: center;
-  }
-  .hero-copy, .hero-visual { min-width: 0; }
-  .hero-mark { width: 70px; height: 70px; border-radius: 18px; margin-bottom: 28px; box-shadow: var(--shadow); }
-  h1 {
-    margin: 14px 0 22px;
-    font-family: var(--serif);
-    font-size: clamp(3rem, 5.7vw, 5.05rem);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -.035em;
-  }
-  h1 span { display: block; white-space: nowrap; }
-  h1 b { color: var(--green); font-weight: 700; }
-  .lead {
-    max-width: 34ch; margin: 0 0 30px;
-    font-size: clamp(1.06rem, 1.7vw, 1.24rem);
-    color: var(--ink-2);
-  }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; margin-bottom: 26px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 760;
-    transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-  .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 16px 32px -20px var(--ink); }
-  .btn-primary:hover { transform: translateY(-2px); background: var(--green); }
-  .btn-secondary { border: 1.5px solid var(--line); color: var(--ink); background: rgba(255,255,255,.58); }
-  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
-  .quick-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .quick-facts li {
-    font-size: .82rem; font-weight: 680; color: var(--ink-2);
-    border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px;
-  }
-
-  .workbench {
-    position: relative;
-    display: grid; gap: 14px;
-    padding: 18px;
-    background: rgba(255,255,255,.72);
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    box-shadow: var(--shadow);
-  }
-  .workbench::before {
-    content: ""; position: absolute; inset: 16px; z-index: -1;
-    border: 1px dashed rgba(31,122,91,.42); border-radius: 26px; transform: rotate(-1.6deg);
-  }
-  .window {
-    background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
-  }
-  .window-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .dots { display: flex; gap: 7px; }
-  .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-  .dots span:nth-child(1) { background: #ee9f9f; }
-  .dots span:nth-child(2) { background: #eccd8e; }
-  .dots span:nth-child(3) { background: var(--leaf); }
-  .win-label { color: var(--muted); font-size: .78rem; font-weight: 720; }
-  .meeting-card { padding: 18px; }
-  .meeting-title { margin: 0 0 12px; font-size: 1.02rem; font-weight: 820; color: var(--ink); }
-  .context-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-  .context-strip span {
-    min-width: 0; padding: 9px 10px; border-radius: 12px; background: var(--mint); color: var(--ink);
-    font-size: .78rem; font-weight: 730; text-align: center;
-  }
-  .transcript-lines { display: grid; gap: 9px; }
-  .line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: start; }
-  .speaker { color: var(--green); font-weight: 780; font-size: .78rem; padding-top: 1px; }
-  .bubble { background: #f7fbf9; border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; font-size: .86rem; color: var(--ink-2); }
-  .boundary { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 12px 14px; background: var(--mint-2); }
-  .boundary strong { color: var(--green); font-size: .86rem; }
-  .boundary span { color: var(--muted); font-size: .78rem; }
-  .boundary .arrow { color: var(--amber); font-weight: 900; }
-  .result-stack { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
-  .result-box { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
-  .result-box h3 { margin: 0 0 10px; font-size: .96rem; }
-  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: .84rem; }
-  .checklist li::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 7px; }
-  .citation { display: grid; gap: 8px; font-size: .82rem; }
-  .citation span { display: block; padding: 8px 10px; background: var(--mint); border-radius: 12px; color: var(--ink); font-weight: 700; }
-
-  .section { padding: 86px 0; }
-  .section.soft { background: var(--mint-2); border-block: 1px solid var(--line); }
-  .section-head { max-width: 720px; margin-bottom: 42px; }
-  .section-head h2 { margin: 12px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.18; letter-spacing: -.025em; }
-  .section-head p { margin: 16px 0 0; font-size: 1.06rem; color: var(--ink-2); }
-
-  .trust-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
-  .trust-card { padding: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 18px 52px -42px rgba(18,59,53,.4); }
-  .trust-card .big { font-family: var(--sans); font-size: 18px; line-height: 1; color: var(--green); display: inline-flex; align-items: center; margin-bottom: 22px; padding: 10px 14px; border-radius: 999px; background: var(--mint); font-weight: 800; letter-spacing: -.02em; }
-  .trust-card h3 { margin: 0 0 10px; font-size: 1.08rem; }
-  .trust-card p { margin: 0; font-size: .95rem; }
-  .pill { display: inline-flex; margin-top: 17px; padding: 4px 11px; border-radius: 999px; font-size: .75rem; font-weight: 800; }
-  .pill.local { color: var(--green); background: var(--mint); }
-  .pill.choice { color: var(--amber); background: #f7ece5; }
-
-  .flow-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .phase { position: relative; padding: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
-  .phase::before { content: attr(data-step); position: absolute; top: 18px; right: 22px; color: rgba(31,122,91,.32); font-family: var(--serif); font-size: 2.25rem; line-height: 1; }
-  .phase h3 { margin: 0 0 14px; font-size: 1.12rem; }
-  .phase ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .94rem; }
-  .phase li { margin-bottom: 8px; }
-
-  .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .feature {
-    padding: 22px 20px; min-height: 182px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-  .feature:hover { transform: translateY(-3px); border-color: rgba(31,122,91,.5); box-shadow: 0 20px 44px -34px rgba(18,59,53,.5); }
-  .feature .icon { font-size: 1.45rem; }
-  .feature h3 { margin: 13px 0 7px; font-size: 1rem; }
-  .feature p { margin: 0; font-size: .9rem; color: var(--ink-2); }
-
-  .evidence { display: grid; grid-template-columns: .88fr 1.12fr; gap: 28px; align-items: start; }
-  .quote-card { padding: 30px; background: var(--ink); color: #d8eee5; border-radius: 26px; box-shadow: var(--shadow); }
-  .quote-card h2 { color: #fff; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.18; margin: 0 0 18px; font-weight: 400; }
-  .quote-card p { margin: 0; color: #c0ded2; }
-  .evidence-list { display: grid; gap: 12px; }
-  .evidence-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); background: var(--card); border-radius: 16px; }
-  .evidence-row strong { color: var(--ink); }
-  .evidence-row span { color: var(--ink-2); }
-
-  .cta-band { background: var(--ink); color: #d6eee5; padding: 82px 0; text-align: center; }
-  .cta-band img { width: 58px; height: 58px; border-radius: 15px; margin: 0 auto 20px; }
-  .cta-band h2 { color: #fff; font-family: var(--serif); font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 400; margin: 0 0 12px; }
-  .cta-band p { max-width: 52ch; margin: 0 auto 28px; color: #bfddd1; }
-  .cta-band .btn-primary { background: var(--leaf); color: #06231d; box-shadow: none; }
-  .cta-band .btn-primary:hover { background: #7fe0bb; }
-
-  footer { padding: 38px 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
-  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  footer a { color: var(--ink-2); text-decoration: none; font-weight: 700; }
-  footer a:hover { color: var(--green); }
-
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .62s ease, transform .62s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
-
-  @media (max-width: 980px) {
-    .hero-grid, .evidence { grid-template-columns: 1fr; }
-    .hero { padding-top: 64px; }
-    .feature-grid { grid-template-columns: repeat(2, 1fr); }
-    .trust-grid, .flow-map { grid-template-columns: 1fr; }
-    .result-stack { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 680px) {
-    .nav-links a:not(.repo) { display: none; }
-    .nav-inner { padding: 11px 20px; }
-    .wrap { padding: 0 20px; }
-    .hero { padding: 56px 0 62px; }
-    h1 { font-size: clamp(2.55rem, 12vw, 4.1rem); }
-    h1 span { white-space: normal; }
-    .lead { max-width: none; }
-    .hero-grid { gap: 34px; }
-    .workbench { padding: 12px; border-radius: 24px; }
-    .context-strip { grid-template-columns: 1fr; }
-    .line { grid-template-columns: 1fr; gap: 5px; }
-    .boundary { grid-template-columns: 1fr; text-align: left; }
-    .boundary .arrow { display: none; }
-    .feature-grid { grid-template-columns: 1fr; }
-    .evidence-row { grid-template-columns: 1fr; gap: 4px; }
-    .section { padding: 68px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal, .feature, .btn { transition: none; transform: none; }
-  }
+:root {
+  color-scheme: light;
+  --ink: #152b28;
+  --muted: #526761;
+  --green: #145440;
+  --line: #ced9d2;
+  --paper: #f8faf6;
+  --serif: "Iowan Old Style", Georgia, "Gowun Batang", "AppleMyungjo", serif;
+}
+* {box-sizing: border-box}
+html {scroll-padding-top: 20px}
+body {margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere}
+a {color: var(--green); text-underline-offset: 4px}
+a:hover {text-decoration: underline}
+a:focus-visible {outline: 3px solid #a84200; outline-offset: 4px}
+.skip {position: absolute; top: -100px; left: 14px; z-index: 3; background: white; padding: 9px}
+.skip:focus {top: 10px}
+h1,h2,h3,p,figure {margin: 0}
+h1,h2,h3 {line-height: 1.23; letter-spacing: -.055em}
+h1 {font-size: clamp(2.65rem,5.6vw,5.2rem)}
+h2 {font-size: clamp(1.55rem,3vw,2.45rem)}
+h3 {font-size: 1.15rem}
+.wrap,.nav-inner {width: min(1140px, calc(100% - 64px)); margin-inline: auto}
+nav {border-bottom: 1px solid var(--line)}
+.nav-inner,.foot-inner,.nav-links,.actions {display: flex; align-items: center; gap: 24px}
+.nav-inner,.foot-inner {justify-content: space-between}
+.nav-inner {min-height: 78px}
+.brand {display: inline-flex; align-items: center; gap: 9px; font: 700 30px/1 var(--serif); letter-spacing: -.075em; color: var(--ink); text-decoration: none}
+.brand img {width: 32px; height: 32px}
+.nav-links a {display: inline-block; font-size: .94rem; font-weight: 600; text-decoration: none; color: var(--muted); padding-block: 9px}
+.nav-links a:hover,.nav-links [aria-current] {color: var(--ink); text-decoration: underline}
+.btn,.nav-links .nav-download {display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--green); color: white; border-radius: 7px; padding: 12px 20px; font-weight: 650; text-decoration: none}
+.btn:hover,.nav-links .nav-download:hover {background: #093d30; color: white}
+.note,.lead,.feature p,.section-intro p,.support p {color: var(--muted)}
+.lead {font-size: clamp(1.05rem,1.6vw,1.24rem); max-width: 42em; margin-top: 20px}
+.hero {padding: clamp(54px,8vw,104px) 0 44px; border-bottom: 1px solid var(--line)}
+.hero h1 {max-width: 16em}
+.eyebrow,.status,.label,.big,.sample-label {display: inline-block; font-size: .85rem; font-weight: 700; color: var(--green); margin-bottom: 14px}
+.home-hero {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,80px); align-items: center; padding-block: clamp(48px,7vw,94px)}
+.home-hero h1 {font-weight: 750; letter-spacing: -.075em}
+.home-hero h1 em {font-style: normal; color: var(--green)}
+.home-hero .lead {max-width: 26em}
+.actions {flex-wrap: wrap; gap: 12px 22px; margin-top: 26px}
+.actions a {font-weight: 650}
+.platform {color: var(--muted); font-size: .86rem; margin-top: 12px}
+.sample {position: relative; isolation: isolate; margin: 0; padding: clamp(26px,5vw,68px) clamp(18px,3.6vw,56px); background: #dcece0; border-radius: 16px; overflow: hidden}
+.sample::before {content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(135deg,transparent 0 14px,#cfe1d3 15px,transparent 16px)}
+.sheet {background: #fffef9; padding: clamp(20px,2.3vw,34px); border: 1px solid #b8c9ba; box-shadow: 5px 5px 0 #eef4ea,6px 6px 0 #b9cbbe,0 14px 26px #29403220; border-radius: 3px}
+.sheet-head {display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line)}
+.sheet-head > span:last-child {font-size: .81rem; color: var(--muted)}
+.waves {height: 23px; display: flex; align-items: center; gap: 3px}
+.waves i {width: 3px; height: var(--h); background: var(--green); border-radius: 3px}
+.sheet h2 {font: 700 clamp(1.45rem,2.8vw,2.1rem)/1.4 var(--serif); margin-block: 20px 13px}
+.sheet dl {margin: 0}
+.sheet dt {font-weight: 700; font-size: .88rem; margin-top: 14px}
+.sheet dd {margin: 3px 0 0; color: var(--muted); font-size: .95rem}
+.sheet time {color: var(--green); font: 600 .8rem/1 ui-monospace, monospace; margin-right: 6px}
+.feature-section,.support,.privacy-band {border-top: 1px solid var(--line); padding-block: clamp(40px,6vw,76px)}
+.section-intro {margin-bottom: 28px}
+.features,.grid,.support-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px}
+.feature {padding-top: 16px; border-top: 2px solid var(--green)}
+.feature p,.support p {margin-top: 9px}
+.privacy-band {background: #173e34; color: #f6faf2}
+.privacy-band .wrap {display: grid; grid-template-columns: 1fr 1fr; gap: 40px}
+.privacy-band a {color: #ccf2d9; display: inline-block; margin-top: 12px}
+.support-grid a {font-size: 1.18rem; font-weight: 650}
+footer {border-top: 1px solid var(--line); padding-block: 25px; color: var(--muted)}
+.foot-inner {flex-wrap: wrap; font-size: .9rem}
+.foot-inner span {display: flex; gap: 16px; align-items: center; flex-wrap: wrap}
+.layout {display: grid; grid-template-columns: minmax(145px,210px) minmax(0,1fr); gap: clamp(26px,6vw,90px); padding-block: 42px 72px}
+.toc {align-self: start; display: grid; gap: 6px; position: sticky; top: 18px}
+.toc strong {margin-bottom: 6px}
+.toc a {padding-block: 3px}
+.content .card,.list-card,.matrix {padding: 28px 0; border-top: 1px solid var(--line)}
+.content .card:first-child {border: 0; padding-top: 0}
+.content h2,.list-card h2,.grid h2 {font-size: clamp(1.4rem,2.4vw,2rem)}
+.card p,.card ul,.card ol,.list-card ul {margin-block: 11px}
+ul,ol {padding-left: 1.45em}
+li+li {margin-top: 6px}
+code {font-size: .88em; overflow-wrap: anywhere}
+.card .note,.section .note {background: #eaf2e9; border-left: 3px solid #608371; padding: 12px 16px}
+.wrap.content,.wrap.grid,.section>.wrap {padding-block: 40px}
+.wrap.content {max-width: 860px}
+.grid .card {border-top: 2px solid var(--green); padding-top: 16px}
+.split {display: flex; flex-wrap: wrap; gap: 22px}
+.split>* {flex: 1 1 180px; min-width: 0}
+.matrix {margin-top: 18px}
+.row {display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 20px; padding-block: 12px; border-bottom: 1px solid var(--line)}
+.tag {color: var(--green); font-weight: 600}
+@media (max-width: 760px) {
+  .wrap,.nav-inner {width: calc(100% - 36px)}
+  .nav-inner {align-items: flex-start; justify-content: flex-start; flex-wrap: wrap; padding-block: 14px 10px; gap: 8px 20px}
+  .nav-links {flex-wrap: wrap; gap: 2px 15px}
+  .nav-links a {font-size: .86rem}
+  .nav-links .nav-download {padding: 7px 12px}
+  .home-hero,.layout,.privacy-band .wrap,.features,.grid,.support-grid {grid-template-columns: minmax(0,1fr)}
+  .sample {max-width: 560px; width: 100%}
+  .toc {position: static; display: flex; flex-wrap: wrap; gap: 4px 16px}
+  .toc strong {width: 100%}
+  .row {grid-template-columns: minmax(0,1fr); gap: 3px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav>
+<nav aria-label="주요 메뉴">
   <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Minto 홈으로 이동">
-      <img src="assets/app-icon.png" alt="" />
-      <span>Minto</span>
-    </a>
-    <div class="nav-links" aria-label="주요 메뉴">
+    <a class="brand" href="index.html" aria-label="Minto 홈"><img src="assets/app-icon.png" alt="">Minto</a>
+    <div class="nav-links">
       <a href="index.html" aria-current="page">소개</a>
-      <a href="download.html">다운로드</a>
       <a href="guide.html">사용법</a>
-      <a href="privacy.html">데이터</a>
+      <a href="privacy.html">개인정보</a>
       <a href="troubleshooting.html">문제 해결</a>
-      <a class="repo" href="https://github.com/zhsks311/minto">GitHub</a>
+      <a href="download.html" class="nav-download">다운로드</a>
     </div>
   </div>
 </nav>
 
 <main id="main">
-  <header class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <img class="hero-mark" src="assets/app-icon.png" alt="Minto 앱 아이콘" />
-        <span class="eyebrow">Mac에서 시작하는 회의 기록</span>
-        <h1><span>회의는 지나가도</span><span><b>쓸 수 있는 기록</b>은</span><span>남아야 하니까.</span></h1>
-        <p class="lead">Minto는 회의 중 음성을 빠르게 전사하고, 회의가 끝난 뒤에는 요약·결정사항·할 일·근거 검색으로 다시 꺼내 쓰게 해주는 macOS 앱입니다.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="download.html">설치 안내 보기 →</a>
-          <a class="btn btn-secondary" href="guide.html">사용법 보기</a>
-          <a class="btn btn-secondary" href="#privacy">데이터 경계 보기</a>
-        </div>
-        <ul class="quick-facts" aria-label="지원 환경과 원칙">
-          <li>macOS 14+</li>
-          <li>Apple Silicon</li>
-          <li>음성 전사는 로컬</li>
-          <li>Swift 6</li>
-        </ul>
-      </div>
-
-      <div class="hero-visual workbench" aria-label="Minto가 회의를 기록으로 바꾸는 예시 화면">
-        <section class="window">
-          <div class="window-bar">
-            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="win-label">회의 중 · 라이브 기록</span>
-          </div>
-          <div class="meeting-card">
-            <p class="meeting-title">월간 제품 회의</p>
-            <div class="context-strip" aria-label="회의 시작 전 입력하는 문맥">
-              <span>주제</span><span>용어집</span><span>참고 문서</span>
-            </div>
-            <div class="transcript-lines">
-              <div class="line"><span class="speaker">화자 A</span><span class="bubble">이번 릴리스에서 고객 지원 흐름을 먼저 정리하죠.</span></div>
-              <div class="line"><span class="speaker">화자 B</span><span class="bubble">결정사항은 Confluence에 내보내고, 할 일은 따로 체크할게요.</span></div>
-            </div>
-          </div>
-          <div class="boundary">
-            <strong>음성은 이 Mac 안에서 전사</strong>
-            <span class="arrow">→</span>
-            <span>클라우드 LLM은 사용자가 텍스트 요약을 켰을 때만</span>
-          </div>
-        </section>
-        <div class="result-stack">
-          <section class="result-box">
-            <h3>회의록에 남는 것</h3>
-            <ul class="checklist">
-              <li>요약과 목차</li>
-              <li>결정사항·할 일·미해결 질문</li>
-              <li>문장 단위 화자 세그먼트</li>
-            </ul>
-          </section>
-          <section class="result-box">
-            <h3>다시 찾을 때</h3>
-            <div class="citation">
-              <span>출처 회의</span>
-              <span>섹션과 시간</span>
-              <span>관련 근거 조각</span>
-            </div>
-          </section>
-        </div>
-      </div>
+  <header class="wrap home-hero" id="top">
+    <div>
+      <p class="eyebrow">Mac용 무료 회의록</p>
+      <h1>회의에서 정한 일,<br><em>회의록에서 찾으세요.</em></h1>
+      <p class="lead">Minto가 Mac에서 대화를 글로 옮깁니다. 회의록에서 할 일을 확인하고, 누가 언제 한 말인지 찾아보세요.</p>
+      <div class="actions"><a class="btn" href="download.html">Mac용 다운로드 <span aria-hidden="true">↓</span></a><a href="guide.html#start">빠른 시작 안내</a></div>
+      <p class="platform">Apple Silicon · macOS 14 이상</p>
     </div>
+    <figure class="sample" aria-label="가상의 회의록 예시">
+      <div class="sheet">
+        <div class="sheet-head"><span class="waves" aria-hidden="true"><i style="--h:5px"></i><i style="--h:11px"></i><i style="--h:18px"></i><i style="--h:10px"></i><i style="--h:23px"></i><i style="--h:16px"></i><i style="--h:9px"></i><i style="--h:17px"></i><i style="--h:11px"></i><i style="--h:5px"></i></span><span>회의록 예시</span></div>
+        <h2>금요일 기획 회의</h2>
+        <dl>
+          <dt>결정사항</dt><dd>다음 주부터 새 신청 양식을 사용한다.</dd>
+          <dt>할 일</dt><dd>월요일까지 안내 문구를 작성한다.</dd>
+          <dt>관련 발언</dt><dd><time datetime="PT12M34S">12:34</time> “안내 문구는 월요일까지 준비할게요.”</dd>
+        </dl>
+      </div>
+    </figure>
   </header>
-
-  <section class="section soft" id="privacy">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">데이터 경계</span>
-        <h2>음성은 Mac 안에서 처리합니다.</h2>
-        <p>회의 음성과 텍스트, AI 요청은 처리 위치가 다릅니다. Minto는 무엇이 기기 안에 남고 무엇이 외부로 나갈 수 있는지 구분해 보여줍니다.</p>
-      </div>
-      <div class="trust-grid">
-        <article class="trust-card reveal">
-          <span class="big">로컬</span>
-          <h3>음성 전사는 기기 안에서</h3>
-          <p>마이크·시스템 사운드·혼합 입력을 Mac에서 처리합니다. STT 모델은 내려받지만, 회의 음성 자체는 전사를 위해 서버로 올라가지 않습니다.</p>
-          <span class="pill local">음성 전송 없음</span>
-        </article>
-        <article class="trust-card reveal">
-          <span class="big">선택</span>
-          <h3>AI 정리는 원할 때만 사용합니다</h3>
-          <p>교정, 요약, 답변 생성에 클라우드 AI를 선택한 경우에만 회의 텍스트가 외부로 전송될 수 있습니다. 검색 답변에는 필요한 근거 조각만 사용합니다.</p>
-          <span class="pill choice">직접 선택</span>
-        </article>
-        <article class="trust-card reveal">
-          <span class="big">오프라인</span>
-          <h3>끝까지 로컬도 가능</h3>
-          <p>로컬 LLM을 선택하면 교정과 요약까지 Mac 안에서 끝낼 수 있습니다. 토큰·프롬프트·전사 원문은 로그에 남기지 않는 것을 원칙으로 둡니다.</p>
-          <span class="pill local">전 과정 로컬 가능</span>
-        </article>
+  <section class="feature-section" id="routine">
+    <div class="wrap" id="features">
+      <div class="section-intro"><h2>Minto로 회의 기록하기</h2></div>
+      <div class="features">
+        <article class="feature"><h3>용어와 자료 준비</h3><p>회의에 나올 이름과 용어를 입력하고 참고 문서를 추가하세요.</p></article>
+        <article class="feature"><h3>대화를 글로 기록</h3><p>내 목소리, Mac에서 재생되는 소리 또는 둘 다 녹음할 수 있습니다.</p></article>
+        <article class="feature" id="use"><h3>결정과 근거 찾기</h3><p>회의록에서 결정사항을 찾고, 답변의 출처를 따라 원래 발언을 확인하세요.</p></article>
       </div>
     </div>
   </section>
-
-  <section class="section" id="routine">
+  <section class="privacy-band" id="privacy">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">회의 전 · 중 · 후</span>
-        <h2>회의 전에 맥락을 넣어두면 기록이 더 정확해집니다.</h2>
-        <p>회의 주제, 용어, 참고 문서를 미리 넣어두면 전사와 요약이 회의 맥락을 더 잘 따라갑니다. 회의 중에는 기록하고, 끝난 뒤에는 바로 다시 쓸 수 있게 정리합니다.</p>
-      </div>
-      <div class="flow-map">
-        <article class="phase reveal" data-step="전">
-          <h3>회의 전</h3>
-          <ul>
-            <li>회의 주제와 이번 회의 용어를 적습니다.</li>
-            <li>전역 용어집에서 관련 용어만 고릅니다.</li>
-            <li>로컬 파일, Notion, Confluence 문서를 참고자료로 붙입니다.</li>
-          </ul>
-        </article>
-        <article class="phase reveal" data-step="중">
-          <h3>회의 중</h3>
-          <ul>
-            <li>마이크와 시스템 오디오를 함께 전사합니다.</li>
-            <li>VAD로 발화 구간을 나누고 preview/final 전사를 구분합니다.</li>
-            <li>실시간 화자 라벨을 보여주고 실패하면 채널 기반 라벨로 낮춥니다.</li>
-          </ul>
-        </article>
-        <article class="phase reveal" data-step="후">
-          <h3>회의 후</h3>
-          <ul>
-            <li>요약, 목차, 결정사항, 할 일, 미해결 질문을 만듭니다.</li>
-            <li>단어 타임스탬프로 문장 단위 화자 세그먼트를 정리합니다.</li>
-            <li>검색·답변·Markdown·클립보드·Confluence 내보내기로 이어집니다.</li>
-          </ul>
-        </article>
-      </div>
+      <h2>회의 음성은<br>Mac 안에서 처리합니다.</h2>
+      <div><p>클라우드 AI를 선택하면 교정이나 요약에 필요한 텍스트가 해당 서비스로 전송될 수 있습니다.</p><a href="privacy.html">데이터 처리 방식 보기 →</a></div>
     </div>
   </section>
-
-  <section class="section soft" id="features">
+  <section class="support">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">현재 기능</span>
-        <h2>회의 내용을 기록하고 다시 찾기 쉽게 정리합니다.</h2>
-        <p>현재 구현된 기능을 회의 전 준비, 회의 중 전사, 회의 후 정리 흐름에 맞춰 정리했습니다.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature reveal"><span class="icon">🎙</span><h3>실시간 전사</h3><p>마이크, 시스템 사운드, 혼합 입력을 받아 회의 목록의 현재 회의에 바로 쌓습니다.</p></article>
-        <article class="feature reveal"><span class="icon">🧩</span><h3>preview / final</h3><p>회의 중 미리보기와 확정 전사를 분리해 마지막 VAD 버퍼까지 놓치지 않도록 설계했습니다.</p></article>
-        <article class="feature reveal"><span class="icon">🗣</span><h3>화자 라벨</h3><p>실시간 라벨과 종료 후 VBx 결과를 이용해 문장 단위 화자 세그먼트로 정리합니다.</p></article>
-        <article class="feature reveal"><span class="icon">📂</span><h3>파일 임포트</h3><p>음성·영상 파일을 16kHz mono PCM으로 변환해 같은 전사·요약 흐름으로 처리합니다.</p></article>
-        <article class="feature reveal"><span class="icon">📖</span><h3>용어집</h3><p>전역 용어집과 회의별 용어를 함께 써서 고유명사와 전문용어를 더 안정적으로 다룹니다.</p></article>
-        <article class="feature reveal"><span class="icon">📎</span><h3>문서 문맥</h3><p>md, txt, pdf, Notion, Confluence 문서를 회의 시작 참고자료로 붙일 수 있습니다.</p></article>
-        <article class="feature reveal"><span class="icon">🔎</span><h3>검색과 답변</h3><p>요약·전사·결정사항·할 일·미해결 질문을 검색하고, 답변에는 출처와 시간이 붙습니다.</p></article>
-        <article class="feature reveal"><span class="icon">🧠</span><h3>LLM 선택</h3><p>로컬 LLM, OpenAI, Gemini, Claude, OpenRouter, 로그인 계정, Claude Code CLI 경로를 고를 수 있습니다.</p></article>
-        <article class="feature reveal"><span class="icon">📤</span><h3>내보내기</h3><p>Markdown 파일, 클립보드, Confluence로 보냅니다. 토큰이 없으면 설정으로 안내합니다.</p></article>
-        <article class="feature reveal"><span class="icon">🔐</span><h3>Keychain 저장</h3><p>비밀값은 기본적으로 Keychain에 저장하고, 개발 환경에서만 file 기반 저장을 선택할 수 있습니다.</p></article>
-        <article class="feature reveal"><span class="icon">🧰</span><h3>메뉴바 앱</h3><p>회의 시작과 종료를 macOS 메뉴바에서 빠르게 제어합니다.</p></article>
-        <article class="feature reveal"><span class="icon">🧪</span><h3>STT 벤치마크</h3><p>엔진 선택은 감이 아니라 CER 기준 벤치마크로 비교할 수 있게 도구를 둡니다.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="use">
-    <div class="wrap evidence">
-      <div class="quote-card reveal">
-        <h2>저장된 회의에서 근거를 찾아 답합니다.</h2>
-        <p>회의록은 나중에 다시 쓰려고 남깁니다. Minto는 저장된 회의에서 관련 내용을 찾고, 답변을 만들 때 회의·섹션·시간 같은 근거를 함께 보여주는 방향으로 설계되어 있습니다.</p>
-      </div>
-      <div class="evidence-list">
-        <div class="evidence-row reveal"><strong>일반 검색</strong><span>LLM 없이도 요약·전사·결정사항·할 일·미해결 질문을 찾습니다.</span></div>
-        <div class="evidence-row reveal"><strong>Semantic search</strong><span>임베딩 인덱스가 준비되면 문장 의미가 가까운 회의 조각까지 함께 찾습니다.</span></div>
-        <div class="evidence-row reveal"><strong>답변 생성</strong><span>사용자가 요청했을 때만 관련 근거 chunk를 LLM에 전달합니다.</span></div>
-        <div class="evidence-row reveal"><strong>공유</strong><span>Markdown, 클립보드, Confluence로 회의 내용을 옮길 수 있습니다.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <img src="assets/app-icon.png" alt="Minto" />
-      <h2>회의가 끝난 뒤에도 쓸 수 있게.</h2>
-      <p>처음 실행 흐름부터 데이터 경계, 문제 해결까지 문서로 나눠 두었습니다. 필요할 때 바로 확인해 보세요.</p>
-      <div class="cta-row" style="justify-content: center; margin-bottom: 0;">
-        <a class="btn btn-primary" href="download.html">설치 안내 보기 →</a>
-        <a class="btn btn-secondary" href="guide.html">사용법</a>
-        <a class="btn btn-secondary" href="troubleshooting.html">문제 해결</a>
+      <div class="section-intro"><h2>Minto 이용 안내</h2></div>
+      <div class="support-grid">
+        <div><a href="download.html">설치 안내 →</a><p>지원하는 Mac과 배포 버전, 첫 실행 방법을 확인하세요.</p></div>
+        <div><a href="guide.html">사용법 →</a><p>녹음에서 회의록 내보내기까지 순서대로 살펴보세요.</p></div>
+        <div><a href="troubleshooting.html">문제 해결 →</a><p>녹음 권한, 화자 구분, 요약 문제를 증상별로 확인하세요.</p></div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot-inner">
-    <span>Minto — macOS 회의 지식 도구 · Swift 6 · WhisperKit · FluidAudio</span>
-    <span><a href="https://github.com/zhsks311/minto">github.com/zhsks311/minto</a></span>
-  </div>
+  <div class="wrap foot-inner"><a class="brand" href="index.html">Minto</a><span><a href="privacy.html">개인정보</a><a href="troubleshooting.html">문제 해결</a><a href="https://github.com/zhsks311/minto">GitHub</a></span></div>
 </footer>
 
-<script>
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-</script>
+
 </body>
 </html>
