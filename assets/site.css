@@ -93,3 +93,11 @@ code {font-size: .88em; overflow-wrap: anywhere}
   .toc strong {width: 100%}
   .row {grid-template-columns: minmax(0,1fr); gap: 3px}
 }
+
+.guide-source,.guide-shot figcaption {color: var(--muted); font-size: .92rem}
+.guide-source {margin-top: .65rem}
+.guide-prep .mini + .mini {margin-top: 1.5rem}
+.guide-shot {margin-block: 1rem}
+.guide-shot a {display: block; width: fit-content; max-width: 100%}
+.guide-shot img {display: block; width: min(100%, 28rem); height: auto; border: 1px solid var(--line); border-radius: .4rem}
+.guide-shot figcaption {margin-top: .4rem}
